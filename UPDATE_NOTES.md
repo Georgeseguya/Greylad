@@ -1,15 +1,15 @@
-# Greylad website revision — October 2026
+# Greylad website update — December 2026
 
-**Homepage:** Introduced “A curious mind. A world of possibilities.” as the principal message, with the concentric-G emblem.
+**Purpose:** Bring the public site in line with Greylad's current work while retaining the existing concentric-G identity, graphite-and-silver palette, responsive layout and interaction model.
 
-**Disciplines:** Reordered Pharmaceutics, Technology, Health, Research and Writing. Removed numbered or artificial section labels and simplified public copy.
+**Positioning:** The hero and introductory copy now explain the relationship between pharmaceutical science, technology transfer, digital products, health information and research. Pharmaceutics remains the first discipline.
 
-**Team:** Rebuilt the team section with a member roster and four functional tabs: Overview, Technology, Pharmaceutics and Projects. The profile covers pharmaceutical manufacturing, technology transfer, JavaScript, databases, Supabase, Vercel and software product development.
+**Current portfolio:** Added six clearly staged areas: pharmaceutical formulation and technology transfer; FD/TT Workspace (internal development); Greylad Pharmacy OS (in testing); VybaCash (live product); Uganda Health Data Platform (prototype); and Greylad Orders (preview build). The page does not describe test builds or prototypes as public launches.
 
-**Writing:** Embedded the actual book-cover image supplied by the author for *Beyond the Goal* and preserved the Amazon link. The fantasy manuscript remains a work in progress.
+**Idea Desk:** Replaced generic examples with directions drawn from current work: formulation development, product site transfer, pharmacy operations, personal finance, health-data reporting, orders and documents, web applications, and research and writing.
 
-**Interaction:** Rebuilt navigation, selector tabs, project dialogs, archive filters, search, team tabs and copy-email functionality. No external service is required to show the cover image or use the main website interactions.
+**Archive and profile:** Expanded the searchable archive with the current projects. Updated the profile tabs to describe current software builds and pharmaceutical responsibilities, including QbD-informed assessments, product-site transfer, GMP documentation, validation and investigations.
 
-**Visual:** Kept Graphite Grey, Pearl, Silver, and the concentric-G brand design. Adjusted desktop and mobile layouts for reliable interaction and no overflow.
+**Safety and accuracy:** The Health Data Platform is labelled as an independent prototype using fictional demonstration records, not an official government system or secure clinical datastore. Greylad Pharmacy is described as in testing, FD/TT Workspace as internal development, and Greylad Orders as a preview build.
 
-**Checks:** 8 Node tests and 86 Chromium interface checks passed locally. Test details are recorded in `CHECKS.md`.
+**Verification:** Source and browser tests have been updated to check the current project list, stage labels, project details, archive filters and Idea Desk choices. Final results are recorded in `CHECKS.md`.
