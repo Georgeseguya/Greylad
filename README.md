@@ -1,21 +1,25 @@
 # Greylad
 
-Greylad's public website for pharmaceutics, technology, health, research and writing. The official source is organised as a static website in `dist/`, ready for deployment on Vercel and similar hosting platforms.
+Greylad is an independent studio working across pharmaceutical development, technology transfer, practical software, healthcare information, research and writing. Its public website is a static site in `dist/`, deployed through Vercel.
 
 ## Website
 
-The homepage opens with **“A curious mind. A world of possibilities.”** Disciplines appear in the order **Pharmaceutics, Technology, Health, Research, Writing**; the list is open-ended.
+The homepage keeps the line **“A curious mind. A world of possibilities.”** and gives Pharmaceutics the lead position in the discipline order: **Pharmaceutics, Technology, Health, Research, Writing**.
 
-The site includes:
+The current portfolio is presented with clear stage labels:
 
-- Responsive navigation and an interactive discipline selector.
-- Links and project details for VybaCash, health technology and pharmaceutical research.
-- A searchable archive with working category filters and accessible detail dialogs.
-- A writing section displaying the owner's supplied, original cover for the published book *Beyond the Goal*, linked to Amazon.
-- A roster-based team section with an overview, technology, pharmaceutics and projects tabs.
-- Direct email and telephone links, with a copy-email control.
+- **Formulation development and technology transfer** — core technical work in generic medicines, QbD-informed assessments, manufacturing processes and product-site transfer.
+- **FD/TT Workspace** — an internal workspace in development for technical assessments, risk reviews, transfer actions and product-development records.
+- **Greylad Pharmacy OS** — a deployed build in controlled testing; not an open public launch.
+- **VybaCash** — live personal finance product.
+- **Uganda Health Data Platform** — independent prototype using fictional data; not an official government system or clinical datastore.
+- **Greylad Orders** — preview build for customer orders, payment confirmation, receipts and invoices.
 
-Graphite Grey (`#34363B`), Pearl (`#F6F6F4`) and Silver (`#A8ADB4`) form the website's palette. The Greylad concentric-G is the shared logo.
+The searchable archive also includes the published book *Beyond the Goal* and a fantasy manuscript in progress. The page retains its responsive navigation, interactive Idea Desk, project detail dialogs, archive filters, team profile tabs and contact links.
+
+## Visual identity
+
+Graphite Grey (`#34363B`), Pearl (`#F6F6F4`) and Silver (`#A8ADB4`) form the website's palette. The concentric-G is the shared Greylad mark and Space Grotesk is the brand typeface.
 
 ## Structure
 
@@ -25,19 +29,19 @@ Graphite Grey (`#34363B`), Pearl (`#F6F6F4`) and Silver (`#A8ADB4`) form the web
 | `dist/styles.css` | Responsive layout and design |
 | `dist/app.js` | Interaction logic, archive and optional remote content |
 | `dist/content.js` | Editorial archive entries |
-| `dist/assets/beyond-the-goal-cover.webp` | Actual book cover provided by the author |
+| `dist/assets/beyond-the-goal-cover.webp` | Original book-cover image supplied by the author |
 | `dist/spiral-g*.svg` and `dist/favicon.svg` | Branding |
 | `dist/admin.html` and `dist/admin.js` | Optional private content editor |
-| `dist/config.js` | Optional public backend settings (no credentials included) |
+| `dist/config.js` | Optional public backend settings; no credentials included |
 | `supabase/schema.sql` | Optional content-management schema |
 | `tests/site-smoke.mjs` | Automated source and content checks |
 | `tests/browser_smoke.py` | Headless Chromium UI interaction checks |
 | `.github/workflows/site-checks.yml` | GitHub Actions verification |
-| `CHECKS.md` | Test record and release verification |
+| `CHECKS.md` | Release verification record |
 
 ## Run locally
 
-Serve `dist/` with a static server, for example:
+Serve `dist/` with a static server:
 
 ```bash
 python -m http.server 8000 --directory dist
@@ -52,18 +56,13 @@ node --check dist/app.js
 node --check dist/content.js
 node --check dist/admin.js
 node --test tests/site-smoke.mjs
-```
-
-For browser interaction tests, install Python Playwright and use an available Chromium binary:
-
-```bash
 python tests/browser_smoke.py
 ```
 
-The browser test inlines local assets into a temporary page and clicks the actual UI controls at 1440px, 390px and 320px. Results and the test method are documented in `CHECKS.md`.
+The browser test exercises the actual page controls at desktop and mobile viewport sizes. It checks project details, archive filters, navigation, keyboard interaction and overflow.
 
 ## Deployment
 
-Import the repository into Vercel, choose Other/static and use `dist` as the output directory. `vercel.json` already sets that path. Connect the company's domain when ready.
+The public website is deployed through Vercel on `greylad.me` and `www.greylad.me`. The static output directory is `dist`, as configured in `vercel.json`.
 
-The owner content editor can be connected to a separate Supabase project later. Keep privileged keys on the server; do not add a database service-role key to browser files. The public site and book cover work independently of the content editor.
+The optional owner content editor can use a dedicated Supabase project. Keep privileged keys on the server; do not put a database service-role key in browser files. The main public site and bundled book cover work independently of that editor.
