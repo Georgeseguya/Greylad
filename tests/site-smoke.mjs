@@ -35,12 +35,21 @@ test('all interactive areas have functional application handlers',()=>{
   for(const key of ['research','technology','health','writing'])assert.match(html,new RegExp(`data-filter="${key}"`));
 });
 
-test('team covers software skills and pharmaceutical experience',()=>{
-  assert.match(script,/JavaScript, HTML, CSS, databases and hosted services/);
+test('team covers current software projects and pharmaceutical work',()=>{
+  assert.match(script,/Greylad Pharmacy, Greylad Orders/);
   assert.match(script,/Supabase and PostgreSQL/);
-  assert.match(script,/GMP manufacturing/);
+  assert.match(script,/QbD-informed CQA, CMA and CPP assessments/);
+  assert.match(script,/GMP documentation/);
   assert.match(html,/Founder &amp; Head of Development/);
   assert.doesNotMatch(html,/university|school|college/i);
+});
+
+test('current portfolio and project stages are represented accurately',()=>{
+  for(const label of ['Formulation &amp; technology transfer','FD/TT Workspace','Greylad Pharmacy OS','VybaCash','Uganda Health Data Platform','Greylad Orders'])assert.ok(html.includes(label),label);
+  for(const stage of ['Internal development','In testing','Live product','Prototype','Preview build'])assert.ok(html.includes(stage),stage);
+  assert.match(content,/fictional records/);
+  assert.match(content,/not an official government system/);
+  assert.match(script,/not an official government system or a secure clinical datastore/);
 });
 
 test('neutral brand palette and contact links remain',()=>{
