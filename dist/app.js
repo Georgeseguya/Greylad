@@ -68,24 +68,24 @@
   // Team roster and profile tabs.
   const memberViews = {
     overview: {
-      lead:'Pharmaceutical scientist and developer working across medicines, software and research.',
-      detail:'An interest in how things work has led to projects ranging from manufacturing investigations to VybaCash and healthcare data tools.',
-      tags:['Product development','Pharmaceutical science','Software']
+      lead:'Pharmaceutical scientist working across product development, manufacturing transfer and digital products.',
+      detail:'Greylad connects practical pharmaceutical work with software for pharmacy operations, personal finance and health information. The focus is on understanding how work is done, then making a process or tool clearer and more useful.',
+      tags:['Pharmaceutical science','Technology transfer','Digital products']
     },
     technology: {
-      lead:'Builds web tools using JavaScript, HTML, CSS, databases and hosted services.',
-      detail:'Experience developing web-based products and working with HTML, CSS, JavaScript, GitHub, Vercel, Supabase and PostgreSQL. Projects include VybaCash, website systems and ideas for healthcare data applications.',
+      lead:'Builds web applications and workflow tools around practical user needs.',
+      detail:'Current development includes VybaCash, Greylad Pharmacy, Greylad Orders and experimental healthcare data tools. The stack includes JavaScript, HTML, CSS, GitHub, Vercel, Supabase and PostgreSQL.',
       tags:['JavaScript','Web applications','Supabase & PostgreSQL','Product design']
     },
     pharma: {
-      lead:'Pharmaceutical scientist with experience in formulation development and manufacturing technology transfer.',
-      detail:'GMP manufacturing, process validation, material and process assessments, technical investigations, change control and quality systems. Interests include medicine development and practical scientific research.',
-      tags:['Formulation development','Technology transfer','GMP','Process validation']
+      lead:'Formulation development and manufacturing technology transfer for generic medicines.',
+      detail:'Work covers QbD-informed CQA, CMA and CPP assessments, excipient compatibility, process risk reviews, product-site transfer, GMP documentation, validation and quality investigations.',
+      tags:['Formulation development','QbD','Technology transfer','GMP']
     },
     work: {
-      lead:'Projects connecting scientific work, software and independent writing.',
-      detail:'Development work includes the VybaCash finance application, Greylad, research on oral dosage-form manufacturing and a healthcare information platform concept. Also the author of Beyond the Goal.',
-      tags:['VybaCash','Greylad','Health data','Research & writing']
+      lead:'A portfolio of practical products, technical work and independent research.',
+      detail:'Current builds include the Greylad Pharmacy operations system, VybaCash, FD/TT Workspace, a health-data prototype and Greylad Orders. Pharmaceutical research and writing sit alongside the software work.',
+      tags:['Greylad Pharmacy','VybaCash','FD/TT Workspace','Research & writing']
     }
   };
   const memberTabs=$$('[data-member-view]');
@@ -126,8 +126,11 @@
   dialog.addEventListener('close',()=>{if(returnFocus?.focus)returnFocus.focus();});
   dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeDialog();});
   const projectDetails = {
-    health:{category:'Health · Technology',title:'Health data systems',body:'A proposed health-information platform for records, facility reporting, medicine-use trends and aggregate indicators to support health planning.'},
-    pharm:{category:'Pharmaceutics · Research',title:'Materials and medicine',body:'Research on excipient choices and manufacturing processes for immediate-release oral dosage forms, including how material attributes and process settings influence finished-product performance.'}
+    pharma:{category:'Pharmaceutics · Research',title:'Formulation and technology transfer',body:'Pharmaceutical work covers formulation and process development, QbD-informed assessments, excipient compatibility, product-site transfer, validation and manufacturing-quality investigations. The research archive includes immediate-release oral dosage-form development and manufacturing process choices.'},
+    fdtt:{category:'Pharmaceutics · Technology',title:'FD/TT Workspace',body:'FD/TT Workspace is an internal development project intended to organise formulation-development and technology-transfer work, including technical assessments, risk reviews, transfer actions and related documentation. It is not being presented as a public service.'},
+    pharmacy:{category:'Pharmacy · Technology',title:'Greylad Pharmacy OS',body:'Greylad Pharmacy has a deployed build for controlled testing. The application is being refined around pharmacy operations, branch-level workflows and role-based access. Open public registration is not part of the current release.'},
+    health:{category:'Health · Research',title:'Uganda Health Data Platform',body:'An independent exploratory prototype for healthcare activity, medicine-use information, suspected adverse-event review and stock reporting. The current demonstration uses fictional records. It is not an official government system or a secure clinical datastore.'},
+    orders:{category:'Business · Technology',title:'Greylad Orders',body:'Greylad Orders has a preview build covering customer and order records, payment confirmation, numbered receipts and invoices, with print and sharing flows. It remains a preview build rather than a general public release.'}
   };
   for(const button of $$('[data-project]'))button.addEventListener('click',()=>showDetail(projectDetails[button.dataset.project]));
 
